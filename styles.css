@@ -1,0 +1,515 @@
+:root {
+  color-scheme: light;
+  --bg: #f4efe8;
+  --bg-elevated: rgba(255, 250, 245, 0.84);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: #ffffff;
+  --surface-accent: linear-gradient(140deg, #19323c, #2b5965);
+  --text: #182126;
+  --muted: #5a6971;
+  --line: rgba(24, 33, 38, 0.1);
+  --income: #1f9d74;
+  --expense: #d6634f;
+  --accent: #d0893a;
+  --shadow: 0 24px 70px rgba(22, 33, 39, 0.12);
+}
+
+body.dark {
+  color-scheme: dark;
+  --bg: #10191d;
+  --bg-elevated: rgba(16, 25, 29, 0.84);
+  --surface: rgba(22, 34, 39, 0.84);
+  --surface-strong: #18252b;
+  --surface-accent: linear-gradient(140deg, #d0893a, #e7bb5e);
+  --text: #eef4f6;
+  --muted: #a4b6bc;
+  --line: rgba(238, 244, 246, 0.1);
+  --income: #59cfa3;
+  --expense: #ff8a6f;
+  --accent: #f0bb53;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(208, 137, 58, 0.18), transparent 28%),
+    radial-gradient(circle at right 20%, rgba(31, 157, 116, 0.16), transparent 22%),
+    var(--bg);
+  color: var(--text);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1320px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 56px;
+}
+
+.topbar,
+.section-head,
+.toolbar,
+.admin-head,
+.legend-item,
+.table-wrap td.amount-cell,
+.empty-state,
+.hero-card,
+.topbar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.section-head,
+.admin-head {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar {
+  margin-bottom: 24px;
+}
+
+.topbar h1,
+.hero-card h2,
+.section-head h3,
+.admin-head h4 {
+  margin: 0;
+}
+
+.eyebrow,
+.section-label {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.subcopy,
+.hero-copy,
+.summary-card span,
+.admin-head p,
+.insight-item p,
+.empty-state,
+table td,
+.field span {
+  color: var(--muted);
+}
+
+.subcopy,
+.hero-copy,
+.admin-head p {
+  margin: 8px 0 0;
+  max-width: 65ch;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.hero-card {
+  grid-column: span 6;
+  padding: 28px;
+  min-height: 180px;
+  border-radius: 28px;
+  background: var(--surface-accent);
+  color: #fff8ef;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  color: rgba(255, 248, 239, 0.82);
+  max-width: 34ch;
+}
+
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.summary-card {
+  grid-column: span 2;
+}
+
+.summary-card p {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.summary-card strong {
+  display: block;
+  font-size: clamp(1.8rem, 2vw, 2.5rem);
+  margin-bottom: 8px;
+}
+
+.chart-card {
+  grid-column: span 6;
+}
+
+.insights-card {
+  grid-column: span 4;
+}
+
+.transaction-card {
+  grid-column: span 8;
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(208, 137, 58, 0.14);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.chart-frame,
+.category-layout {
+  margin-top: 18px;
+}
+
+.chart-frame {
+  min-height: 270px;
+}
+
+.chart-svg text,
+.donut-svg text {
+  fill: var(--muted);
+  font-family: "Manrope", sans-serif;
+}
+
+.chart-svg .axis,
+.chart-svg .grid-line {
+  stroke: var(--line);
+}
+
+.chart-svg .line-income {
+  fill: none;
+  stroke: var(--income);
+  stroke-width: 3;
+}
+
+.chart-svg .line-expense {
+  fill: none;
+  stroke: var(--expense);
+  stroke-width: 3;
+}
+
+.chart-svg .line-balance {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.chart-svg .point {
+  stroke: var(--surface-strong);
+  stroke-width: 3;
+}
+
+.category-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.legend {
+  display: grid;
+  gap: 12px;
+}
+
+.legend-item {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.legend-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.insights-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.insight-item {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid var(--line);
+}
+
+body.dark .insight-item {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.insight-item h4,
+.insight-item p {
+  margin: 0;
+}
+
+.insight-item p {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.toolbar,
+.topbar-actions {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  color: var(--text);
+  padding: 0 14px;
+  outline: none;
+}
+
+.field.compact {
+  min-width: 135px;
+}
+
+.field.grow {
+  min-width: min(280px, 100%);
+  flex: 1;
+}
+
+.ghost-button,
+.primary-button {
+  min-height: 46px;
+  border: none;
+  border-radius: 14px;
+  padding: 0 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms ease, opacity 180ms ease, background 180ms ease;
+}
+
+.ghost-button {
+  background: rgba(208, 137, 58, 0.12);
+  color: var(--accent);
+}
+
+.primary-button {
+  background: var(--text);
+  color: var(--surface-strong);
+}
+
+.ghost-button:hover,
+.primary-button:hover {
+  transform: translateY(-1px);
+}
+
+.admin-panel {
+  margin: 24px 0;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(208, 137, 58, 0.08);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin-top: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+thead {
+  background: rgba(208, 137, 58, 0.12);
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+body.dark tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.type-pill {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.type-income {
+  background: rgba(31, 157, 116, 0.14);
+  color: var(--income);
+}
+
+.type-expense {
+  background: rgba(214, 99, 79, 0.14);
+  color: var(--expense);
+}
+
+.amount-cell {
+  font-weight: 800;
+  gap: 6px;
+}
+
+.amount-income {
+  color: var(--income);
+}
+
+.amount-expense {
+  color: var(--expense);
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mini-button {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: var(--surface-strong);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.empty-state {
+  justify-content: center;
+  min-height: 130px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  margin-top: 18px;
+  text-align: center;
+  padding: 24px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1180px) {
+  .hero-card,
+  .chart-card,
+  .transaction-card,
+  .insights-card,
+  .summary-card {
+    grid-column: span 12;
+  }
+
+  .summary-card {
+    min-height: 130px;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 20px, 1320px);
+  }
+
+  .topbar,
+  .hero-card,
+  .stack-on-mobile,
+  .category-layout {
+    display: grid;
+  }
+
+  .topbar,
+  .hero-card,
+  .stack-on-mobile {
+    gap: 18px;
+  }
+
+  .category-layout,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    width: 100%;
+  }
+
+  .field.compact,
+  .field.grow {
+    min-width: 100%;
+    width: 100%;
+  }
+
+  table {
+    min-width: 680px;
+  }
+}
